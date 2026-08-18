@@ -1,0 +1,15 @@
+﻿@{
+    //ViewData 사용해도 문제는 없으나, 
+    // _Layout.cshtml에서 ViewBack을 사용중이다. 통일하자.
+    // ViewData["Title"] = "Index";
+    ViewBag.Title = "ViewBack이용한 Title";
+}
+ㅇㅁㄴㅇㄴㅁ
+<h1>Index</h1>
+
+
+<form action="/home/index" method="post">
+    <input type="text"  name="userID"/>
+    <input type="text"  name="pw"/>
+    <input type="submit" name="제출"/>
+</form>

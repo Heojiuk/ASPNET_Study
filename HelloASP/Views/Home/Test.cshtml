@@ -1,0 +1,83 @@
+﻿@model List<string>
+
+@{
+    string title = "Test Page";
+    string titleB = "Test Page2";
+
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    @*    Razor는 @로 시작한다. *@
+
+    @DateTime.Now.ToShortTimeString()
+    @*기본 출력, 조건*@
+    @{
+
+        <br />
+        @title
+        <br />
+
+        title = "Test Page A";
+
+        @title
+        <br />
+        @titleB
+        <br />
+        titleB = "Test Page B";
+        <br />
+        @titleB
+
+        @if (title == "Test Page A")
+        {
+            <h1>타이틀입니다.</h1>
+            <h1>Shit으로 변경합니다.</h1>
+            title = "Shit";
+        }
+
+        <br />
+        @title
+        <br />
+
+
+        @switch (title)
+        {
+            case "Shit":
+                @:제목은 shit이엇습니다.
+                <br/>
+                break;
+        }
+
+        @*Controller에서 받은 데이터..ViewData 딕셔너리에서 Key로 찾아온다.*@
+
+
+        @ViewData["MyMsg"]<br/>
+
+        @ViewBag.MyTest<br/>
+        @ViewBag.MyNum <br />
+
+        
+        // @foreach(var data in ViewBag.MyList)
+        // {
+        //     <li>@data</li>
+        // }
+    }
+
+
+    @Model.Count
+    <ul>
+        @foreach (var data in Model)
+        {
+            <li>@data</li>
+        }
+    </ul>
+
+</body>
+</html>

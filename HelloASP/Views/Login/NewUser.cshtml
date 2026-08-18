@@ -1,0 +1,13 @@
+﻿@{
+    //ViewData 사용해도 문제는 없으나, 
+    // _Layout.cshtml에서 ViewBack을 사용중이다. 통일하자.
+    // ViewData["Title"] = "Index";
+    ViewBag.Title = "회원가입";
+}
+
+<form action="/login/CreateUser" method="post">
+    아이디 <input type="text"  name="userID"/>
+    이름 <input type="text"  name="userName"/>
+    포인트 <input type="text"  name="point"/>
+    <input type="submit" name="제출"/>
+</form>
